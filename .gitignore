@@ -1,0 +1,4 @@
+# senhas de teste ficam só na máquina
+*.local.md
+.DS_Store
+Thumbs.db

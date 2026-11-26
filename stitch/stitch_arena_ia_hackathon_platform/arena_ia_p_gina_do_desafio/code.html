@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena IA — Página do Desafio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B3FD8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#03006D',
+        'accent': '#FFB703',
+        'on-accent': '#14142B',
+        'accent-container': '#FFEED8',
+        'on-accent-container': '#422C00',
+        'surface': '#F7F7FB',
+        'on-surface': '#14142B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EFFF',
+        'surface-container': '#E9E8F6',
+        'surface-container-high': '#E2E0F4',
+        'on-surface-variant': '#454555',
+        'outline': '#767587',
+        'outline-variant': '#C6C5D8',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'closed': '#372ABF',
+        'on-closed': '#FFFFFF',
+        'closed-container': '#E3DFFF',
+        'on-closed-container': '#100069',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <!-- COMPONENT: button-icon -->
+          <a href="../lista-desafios/ListaDeDesafios.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para desafios" class="inline-flex items-center justify-center rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant w-10 h-10 shrink-0 transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <span class="font-headline text-title-md text-on-surface truncate">Tutor de Redação Ético</span>
+        </div>
+
+        <!-- COMPONENT: badge-status-open -->
+        <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-gutter-md py-gutter-xs shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Inscrições abertas</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin sm:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Challenge Summary Banner -->
+      <section aria-labelledby="challenge-title" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="challenge-title" class="font-headline text-headline-lg text-on-surface">Tutor de Redação Ético</h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+            Desenvolva um assistente de IA que ajude estudantes a organizar repertório e tese para a redação do ENEM sem gerar o texto pronto.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="rounded-lg bg-accent-container text-on-accent-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-md">Prêmio: Medalha Ouro + Kit Robótica</span>
+          </div>
+          <div class="rounded-lg bg-surface-container text-on-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-md tabular-nums">Entrega até 12 dez, 23h59</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs: Equipe e projeto | Avaliação | Pódio -->
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-lg">
+        <div role="tablist" aria-label="Seções do desafio" class="grid grid-cols-3 gap-gutter-xs rounded-lg bg-surface-container p-gutter-xs">
+          <button role="tab" id="tab-equipe" aria-selected="true" aria-controls="panel-equipe" tabindex="0" class="inline-flex items-center justify-center gap-gutter-xs rounded-md bg-surface-container-lowest text-primary px-gutter-sm py-gutter-sm min-h-[44px] shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Equipe</span>
+          </button>
+
+          <button role="tab" id="tab-avaliacao" aria-selected="false" aria-controls="panel-avaliacao" tabindex="-1" class="inline-flex items-center justify-center gap-gutter-xs rounded-md text-on-surface-variant px-gutter-sm py-gutter-sm min-h-[44px] transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Avaliação</span>
+          </button>
+
+          <button role="tab" id="tab-podio" aria-selected="false" aria-controls="panel-podio" tabindex="-1" class="inline-flex items-center justify-center gap-gutter-xs rounded-md text-on-surface-variant px-gutter-sm py-gutter-sm min-h-[44px] transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Pódio</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: Equipe e Projeto -->
+        <div role="tabpanel" id="panel-equipe" aria-labelledby="tab-equipe" tabindex="0" class="flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Create or Join Team -->
+            <section aria-labelledby="team-heading" class="lg:col-span-5 rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="team-heading" class="font-headline text-headline-sm text-on-surface">Sua equipe</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Crie uma equipe ou entre em uma vaga.</p>
+              </div>
+
+              <form id="create-team-form" class="flex flex-col gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface">Criar nova equipe</span>
+                  <div class="flex gap-gutter-sm">
+                    <input type="text" required placeholder="Nome da equipe" class="flex-1 rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <button type="submit" class="rounded-md bg-primary text-on-primary px-gutter-md py-gutter-sm min-h-[44px] font-label text-label-md hover:bg-closed shrink-0">
+                      Criar
+                    </button>
+                  </div>
+                </label>
+              </form>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <span class="font-label text-label-md text-on-surface">Equipes disponíveis</span>
+
+                <div class="rounded-lg bg-surface border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface">Ada Lovelace</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">3 / 4 integrantes • 2º B</span>
+                  </div>
+                  <button type="button" data-join-team class="rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    Entrar
+                  </button>
+                </div>
+
+                <div class="rounded-lg bg-surface border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface">Turing Brasil</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">2 / 4 integrantes • 3º A</span>
+                  </div>
+                  <button type="button" data-join-team class="rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    Entrar
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Submit Project + Como vocês usaram a IA -->
+            <section aria-labelledby="submit-heading" class="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="submit-heading" class="font-headline text-headline-sm text-on-surface">Enviar projeto</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Preencha os dados da entrega da sua equipe.</p>
+              </div>
+
+              <form id="project-form" class="flex flex-col gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface">Nome do projeto</span>
+                  <input type="text" required placeholder="Ex.: Corretor Socrático ENEM" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface">Link do protótipo ou repositório</span>
+                  <input type="url" required placeholder="https://colab.research.google.com/..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+
+                <!-- Dedicated Section: Como vocês usaram a IA -->
+                <div class="rounded-lg bg-primary-container/50 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs text-on-primary-container">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
+                    <h3 class="font-headline text-title-md text-on-surface">Como vocês usaram a IA</h3>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">
+                    Conte quais ferramentas e prompts foram usados, o que a equipe testou manualmente e como evitaram erros ou plágio.
+                  </p>
+                  <textarea rows="4" required placeholder="Usamos um modelo de linguagem para gerar perguntas guia a partir do tema, e validamos cada critério com a matriz oficial do INEP..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+                </div>
+
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-md bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] transition-colors duration-state-change ease-state-change hover:bg-closed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Enviar projeto</span>
+                </button>
+
+                <p id="project-feedback" role="status" class="hidden rounded-md bg-success-container text-on-success-container px-gutter-md py-gutter-sm font-body text-body-sm"></p>
+              </form>
+            </section>
+          </div>
+        </div>
+
+        <!-- PANEL 2: Avaliação dos Jurados (1 a 5) -->
+        <div role="tabpanel" id="panel-avaliacao" aria-labelledby="tab-avaliacao" tabindex="0" hidden class="flex flex-col gap-gutter-lg">
+          <section aria-labelledby="judge-heading" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="judge-heading" class="font-headline text-headline-md text-on-surface">Avaliação da banca</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Atribua notas de 1 a 5 para cada critério do projeto selecionado.</p>
+              </div>
+              <div class="rounded-lg bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm self-start">
+                <span class="font-label text-label-md">Total:</span>
+                <span id="judge-total" class="font-headline text-headline-sm tabular-nums">17 / 20</span>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs max-w-md">
+              <span class="font-label text-label-md text-on-surface">Projeto avaliado</span>
+              <select class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <option>Equipe Ada Lovelace — Corretor Socrático</option>
+                <option>Equipe Turing Brasil — ArgumentaAI</option>
+                <option>Equipe Santos Dumont — Repertório Vivo</option>
+              </select>
+            </label>
+
+            <!-- 4 Criteria (1 to 5) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <!-- Critério 1: Criatividade -->
+              <fieldset class="rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <legend class="font-headline text-title-md text-on-surface px-1">Criatividade</legend>
+                <p class="font-body text-body-sm text-on-surface-variant">Originalidade da abordagem para o problema escolar.</p>
+                <div class="grid grid-cols-5 gap-gutter-xs" data-criteria="criatividade">
+                  <button type="button" data-score="1" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">1</button>
+                  <button type="button" data-score="2" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">2</button>
+                  <button type="button" data-score="3" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">3</button>
+                  <button type="button" data-score="4" aria-pressed="true" class="rounded-md bg-primary text-on-primary py-gutter-sm font-label text-label-lg tabular-nums">4</button>
+                  <button type="button" data-score="5" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">5</button>
+                </div>
+              </fieldset>
+
+              <!-- Critério 2: Impacto -->
+              <fieldset class="rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <legend class="font-headline text-title-md text-on-surface px-1">Impacto</legend>
+                <p class="font-body text-body-sm text-on-surface-variant">Utilidade prática para estudantes e professores.</p>
+                <div class="grid grid-cols-5 gap-gutter-xs" data-criteria="impacto">
+                  <button type="button" data-score="1" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">1</button>
+                  <button type="button" data-score="2" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">2</button>
+                  <button type="button" data-score="3" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">3</button>
+                  <button type="button" data-score="4" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">4</button>
+                  <button type="button" data-score="5" aria-pressed="true" class="rounded-md bg-primary text-on-primary py-gutter-sm font-label text-label-lg tabular-nums">5</button>
+                </div>
+              </fieldset>
+
+              <!-- Critério 3: Uso crítico da IA -->
+              <fieldset class="rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <legend class="font-headline text-title-md text-on-surface px-1">Uso crítico da IA</legend>
+                <p class="font-body text-body-sm text-on-surface-variant">Transparência, revisão humana e cuidado ético.</p>
+                <div class="grid grid-cols-5 gap-gutter-xs" data-criteria="uso-critico">
+                  <button type="button" data-score="1" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">1</button>
+                  <button type="button" data-score="2" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">2</button>
+                  <button type="button" data-score="3" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">3</button>
+                  <button type="button" data-score="4" aria-pressed="true" class="rounded-md bg-primary text-on-primary py-gutter-sm font-label text-label-lg tabular-nums">4</button>
+                  <button type="button" data-score="5" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">5</button>
+                </div>
+              </fieldset>
+
+              <!-- Critério 4: Execução -->
+              <fieldset class="rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <legend class="font-headline text-title-md text-on-surface px-1">Execução</legend>
+                <p class="font-body text-body-sm text-on-surface-variant">Clareza da entrega, funcionamento e apresentação.</p>
+                <div class="grid grid-cols-5 gap-gutter-xs" data-criteria="execucao">
+                  <button type="button" data-score="1" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">1</button>
+                  <button type="button" data-score="2" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">2</button>
+                  <button type="button" data-score="3" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">3</button>
+                  <button type="button" data-score="4" aria-pressed="true" class="rounded-md bg-primary text-on-primary py-gutter-sm font-label text-label-lg tabular-nums">4</button>
+                  <button type="button" data-score="5" class="rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low">5</button>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" id="save-score-btn" class="rounded-md bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] font-label text-label-lg hover:bg-closed transition-colors duration-state-change">
+                Registrar avaliação
+              </button>
+            </div>
+            <p id="judge-feedback" role="status" class="hidden rounded-md bg-success-container text-on-success-container px-gutter-md py-gutter-sm font-body text-body-sm"></p>
+          </section>
+        </div>
+
+        <!-- PANEL 3: Pódio Final e Ranking -->
+        <div role="tabpanel" id="panel-podio" aria-labelledby="tab-podio" tabindex="0" hidden class="flex flex-col gap-gutter-lg">
+          <section aria-labelledby="podium-heading" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="podium-heading" class="font-headline text-headline-md text-on-surface">Pódio e classificação final</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Média das notas atribuídas pela banca nos quatro critérios (máximo 20 pontos).</p>
+            </div>
+
+            <!-- Top 3 Podium Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-end">
+              <!-- 1º Lugar (primeiro no mobile, destaque central no desktop) -->
+              <article class="md:order-2 rounded-xl bg-accent-container border border-accent p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-accent text-on-accent px-gutter-md py-gutter-xs font-label text-label-md">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+                    <span>1º lugar</span>
+                  </span>
+                  <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">19,2 pts</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Equipe Ada Lovelace</h3>
+                <p class="font-body text-body-sm text-on-accent-container">Corretor Socrático • 2º B</p>
+              </article>
+
+              <!-- 2º Lugar -->
+              <article class="md:order-1 rounded-xl bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs font-label text-label-md">
+                    <span>2º lugar</span>
+                  </span>
+                  <span class="font-headline text-headline-sm text-on-surface tabular-nums">18,0 pts</span>
+                </div>
+                <h3 class="font-headline text-title-md text-on-surface">Equipe Turing Brasil</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">ArgumentaAI • 3º A</p>
+              </article>
+
+              <!-- 3º Lugar -->
+              <article class="md:order-3 rounded-xl bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md">
+                    <span>3º lugar</span>
+                  </span>
+                  <span class="font-headline text-headline-sm text-on-surface tabular-nums">16,8 pts</span>
+                </div>
+                <h3 class="font-headline text-title-md text-on-surface">Equipe Santos Dumont</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Repertório Vivo • 2º A</p>
+              </article>
+            </div>
+
+            <!-- Full Ranking List -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <h3 class="font-headline text-title-md text-on-surface">Classificação geral</h3>
+              <ol class="flex flex-col gap-gutter-xs">
+                <li class="rounded-lg bg-surface p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-headline text-title-md text-primary tabular-nums w-6">1º</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface">Equipe Ada Lovelace</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">Corretor Socrático</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-on-surface tabular-nums">19,2 pts</span>
+                </li>
+                <li class="rounded-lg bg-surface p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-headline text-title-md text-on-surface-variant tabular-nums w-6">2º</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface">Equipe Turing Brasil</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">ArgumentaAI</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-on-surface tabular-nums">18,0 pts</span>
+                </li>
+                <li class="rounded-lg bg-surface p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-headline text-title-md text-on-surface-variant tabular-nums w-6">3º</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface">Equipe Santos Dumont</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">Repertório Vivo</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-on-surface tabular-nums">16,8 pts</span>
+                </li>
+                <li class="rounded-lg bg-surface p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-headline text-title-md text-on-surface-variant tabular-nums w-6">4º</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface">Equipe Paulo Freire</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">Guia de Citações</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-on-surface tabular-nums">15,5 pts</span>
+                </li>
+              </ol>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-30 bg-surface-container-lowest border-t border-outline-variant md:hidden">
+      <div class="grid grid-cols-3 h-16">
+        <a href="../landing-login/LandingELogin.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm">Início</span>
+        </a>
+        <a href="../lista-desafios/ListaDeDesafios.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">flag</span>
+          <span class="font-label text-label-sm">Desafios</span>
+        </a>
+        <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          <span class="font-label text-label-sm">Desafio atual</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tab) {
+        tabs.forEach(t => {
+          const isSelected = t === tab;
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          t.tabIndex = isSelected ? 0 : -1;
+          t.className = isSelected
+            ? 'inline-flex items-center justify-center gap-gutter-xs rounded-md bg-surface-container-lowest text-primary px-gutter-sm py-gutter-sm min-h-[44px] shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+            : 'inline-flex items-center justify-center gap-gutter-xs rounded-md text-on-surface-variant px-gutter-sm py-gutter-sm min-h-[44px] transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        });
+
+        panels.forEach(p => {
+          p.hidden = p.id !== tab.getAttribute('aria-controls');
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') activateTab(tabs[(idx + 1) % tabs.length]);
+          if (e.key === 'ArrowLeft') activateTab(tabs[(idx - 1 + tabs.length) % tabs.length]);
+        });
+      });
+
+      document.querySelectorAll('[data-join-team]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Inscrito';
+          btn.disabled = true;
+          btn.className = 'rounded-md bg-success-container text-on-success-container px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md';
+        });
+      });
+
+      const projectForm = document.getElementById('project-form');
+      const projectFeedback = document.getElementById('project-feedback');
+      projectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        projectFeedback.textContent = 'Projeto enviado com sucesso para avaliação da banca!';
+        projectFeedback.classList.remove('hidden');
+      });
+
+      const scores = { criatividade: 4, impacto: 5, 'uso-critico': 4, execucao: 4 };
+      const totalEl = document.getElementById('judge-total');
+
+      document.querySelectorAll('[data-criteria]').forEach(group => {
+        const key = group.dataset.criteria;
+        const btns = group.querySelectorAll('[data-score]');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            scores[key] = Number(btn.dataset.score);
+            btns.forEach(b => {
+              const active = b === btn;
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              b.className = active
+                ? 'rounded-md bg-primary text-on-primary py-gutter-sm font-label text-label-lg tabular-nums'
+                : 'rounded-md border border-outline-variant bg-surface-container-lowest py-gutter-sm font-label text-label-lg text-on-surface tabular-nums hover:bg-surface-container-low';
+            });
+            const sum = Object.values(scores).reduce((a, b) => a + b, 0);
+            totalEl.textContent = `${sum} / 20`;
+          });
+        });
+      });
+
+      const saveScoreBtn = document.getElementById('save-score-btn');
+      const judgeFeedback = document.getElementById('judge-feedback');
+      saveScoreBtn.addEventListener('click', () => {
+        const sum = Object.values(scores).reduce((a, b) => a + b, 0);
+        judgeFeedback.textContent = `Avaliação registrada com ${sum} de 20 pontos.`;
+        judgeFeedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena IA — Desafios</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B3FD8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#03006D',
+        'accent': '#FFB703',
+        'on-accent': '#14142B',
+        'accent-container': '#FFEED8',
+        'on-accent-container': '#422C00',
+        'surface': '#F7F7FB',
+        'on-surface': '#14142B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EFFF',
+        'surface-container': '#E9E8F6',
+        'surface-container-high': '#E2E0F4',
+        'on-surface-variant': '#454555',
+        'outline': '#767587',
+        'outline-variant': '#C6C5D8',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'closed': '#372ABF',
+        'on-closed': '#FFFFFF',
+        'closed-container': '#E3DFFF',
+        'on-closed-container': '#100069',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../landing-login/LandingELogin.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface">Arena IA</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            <span>Prof. Camila</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin sm:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Page Title & Teacher Action -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface">Desafios da escola</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Acompanhe prazos, prêmios e fases de cada hackathon.</p>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="open-create-modal" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-md bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] self-start sm:self-auto transition-colors duration-state-change ease-state-change hover:bg-closed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Criar desafio</span>
+        </button>
+      </div>
+
+      <!-- Phase Filter Chips -->
+      <div role="group" aria-label="Filtrar por fase" class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-filter="todos" aria-pressed="true" class="rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md transition-colors duration-state-change">
+          Todos (3)
+        </button>
+        <button type="button" data-filter="abertas" aria-pressed="false" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          Inscrições abertas
+        </button>
+        <button type="button" data-filter="avaliacao" aria-pressed="false" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          Em avaliação
+        </button>
+        <button type="button" data-filter="encerrado" aria-pressed="false" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          Encerrado
+        </button>
+      </div>
+
+      <!-- Challenge Cards Grid -->
+      <section aria-label="Lista de desafios" id="challenges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Challenge 1: Inscrições abertas -->
+        <article data-phase="abertas" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <!-- COMPONENT: badge-status-open -->
+              <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-gutter-md py-gutter-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Inscrições abertas</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">6 equipes</span>
+            </div>
+
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Tutor de Redação Ético</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Assistente que orienta a estrutura de argumentos para o ENEM sem escrever o texto pelo estudante.
+              </p>
+            </header>
+
+            <div class="rounded-lg bg-surface p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Prêmio</span>
+                  <span class="font-label text-label-md text-on-surface">Medalha Ouro + Kit Robótica</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-surface-container text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Prazo final</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">12 dez, 23h59</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant">2º e 3º ano EM</span>
+            <a href="../pagina-desafio/PaginaDoDesafio.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-md bg-primary text-on-primary px-gutter-md py-gutter-sm min-h-[40px] font-label text-label-md hover:bg-closed transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Participar</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Challenge 2: Em avaliação -->
+        <article data-phase="avaliacao" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <!-- COMPONENT: badge-status-evaluating -->
+              <span data-component-id="badge-status-evaluating" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container px-gutter-md py-gutter-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">rate_review</span>
+                <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Em avaliação</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">8 equipes</span>
+            </div>
+
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Detector de Fake News</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Ferramenta para checar fontes de notícias compartilhadas nos grupos da comunidade escolar.
+              </p>
+            </header>
+
+            <div class="rounded-lg bg-surface p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Prêmio</span>
+                  <span class="font-label text-label-md text-on-surface">Troféu Arena + Visita Técnica</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-surface-container text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Prazo final</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">28 nov, 18h00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant">Todas as turmas</span>
+            <a href="../pagina-desafio/PaginaDoDesafio.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-gutter-md py-gutter-sm min-h-[40px] font-label text-label-md hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Avaliar projetos</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Challenge 3: Encerrado -->
+        <article data-phase="encerrado" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <!-- COMPONENT: badge-status-closed -->
+              <span data-component-id="badge-status-closed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-closed-container text-on-closed-container px-gutter-md py-gutter-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">emoji_events</span>
+                <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Encerrado</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 equipes</span>
+            </div>
+
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Guia de Acessibilidade</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Descrição automática de materiais didáticos e mapas táteis com visão computacional.
+              </p>
+            </header>
+
+            <div class="rounded-lg bg-surface p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Prêmio</span>
+                  <span class="font-label text-label-md text-on-surface">Troféu Campeão + Certificado</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-surface-container text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Encerrado em</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">15 out, 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant">9º ano e EM</span>
+            <a href="../pagina-desafio/PaginaDoDesafio.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-gutter-md py-gutter-sm min-h-[40px] font-label text-label-md hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Ver pódio</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-30 bg-surface-container-lowest border-t border-outline-variant md:hidden">
+      <div class="grid grid-cols-3 h-16">
+        <a href="../landing-login/LandingELogin.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm">Início</span>
+        </a>
+        <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">flag</span>
+          <span class="font-label text-label-sm">Desafios</span>
+        </a>
+        <a href="../pagina-desafio/PaginaDoDesafio.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+          <span class="font-label text-label-sm">Desafio atual</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Teacher Create Challenge Modal -->
+  <div id="create-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-end sm:items-center justify-center p-page-margin">
+    <div class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="modal-title" class="font-headline text-headline-md text-on-surface">Novo desafio para a turma</h2>
+        <button type="button" id="close-create-modal" aria-label="Fechar formulário" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="create-challenge-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Título do desafio</span>
+          <input id="new-title" type="text" required placeholder="Ex.: Mapa de Reciclagem Inteligente" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Prêmio</span>
+            <input id="new-prize" type="text" required placeholder="Ex.: Medalha + Mentoria" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Prazo final</span>
+            <input id="new-deadline" type="text" required placeholder="Ex.: 20 dez, 23h59" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Descrição curta</span>
+          <textarea id="new-desc" rows="3" required placeholder="Explique o problema e o que as equipes devem entregar..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="cancel-create-modal" class="rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-sm min-h-[44px] font-label text-label-lg hover:bg-surface-container-low">
+            Cancelar
+          </button>
+          <button type="submit" class="rounded-md bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] font-label text-label-lg hover:bg-closed">
+            Publicar desafio
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const cards = document.querySelectorAll('#challenges-grid > article');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const phase = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-[36px] font-label text-label-md transition-colors duration-state-change';
+
+          cards.forEach(c => {
+            c.classList.toggle('hidden', phase !== 'todos' && c.dataset.phase !== phase);
+          });
+        });
+      });
+
+      const modal = document.getElementById('create-modal');
+      const openBtn = document.getElementById('open-create-modal');
+      const closeBtn = document.getElementById('close-create-modal');
+      const cancelBtn = document.getElementById('cancel-create-modal');
+      const form = document.getElementById('create-challenge-form');
+
+      const closeModal = () => modal.classList.add('hidden');
+      openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeModal();
+        form.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>
