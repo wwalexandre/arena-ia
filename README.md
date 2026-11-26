@@ -5,6 +5,7 @@ Plataforma de desafios e hackathons de projetos com IA da escola. O professor la
 **Por que é um diferencial:** as escolas de referência usam IA para o professor planejar, para corrigir redação e como assistente de dúvidas. Em todos esses usos o aluno só consome a IA. Na Arena ele cria com ela, e a escola ganha um palco para mostrar isso.
 
 ## Links da entrega
+- Repositório: https://github.com/wwalexandre/arena-ia
 - Miro: https://miro.com/app/board/uXjVEJ0ujVY=/
 - Stitch: export do projeto em `stitch/stitch_arena_ia_hackathon_platform/` (design system + 3 telas); projeto no Stitch: https://stitch.google.com/projects/14465969083972010943
 - Slides da apresentação: https://claude.ai/artifact/U3E3bgxZJ9uGweRVCukLSH (privado até compartilhar)
@@ -17,9 +18,9 @@ Plataforma de desafios e hackathons de projetos com IA da escola. O professor la
 
 ## Como rodar
 ```powershell
-python -m http.server 8790 --directory "D:\Segundo Cérebro\Projeto-Escola-IA\site"
+python -m http.server 8790 --directory site
 ```
-Abra http://localhost:8790 e entre com uma conta de `supabase/seed-e-acesso-teste.md`.
+Rode o comando na pasta do repositório, abra http://localhost:8790 e entre com uma das contas de `supabase/seed-e-acesso-teste.md` (as senhas são entregues à parte).
 
 ## Banco (Supabase `escola-ia-atlas`, São Paulo)
 | Tabela | Guarda | Acesso (RLS) |
