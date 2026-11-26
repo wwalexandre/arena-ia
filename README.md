@@ -5,7 +5,9 @@ Plataforma de desafios e hackathons de projetos com IA da escola. O professor la
 **Por que é um diferencial:** as escolas de referência usam IA para o professor planejar, para corrigir redação e como assistente de dúvidas. Em todos esses usos o aluno só consome a IA. Na Arena ele cria com ela, e a escola ganha um palco para mostrar isso.
 
 ## Links da entrega
+- **Site no ar:** https://wwalexandre.github.io/arena-ia/ (GitHub Pages, ligado ao Supabase)
 - Repositório: https://github.com/wwalexandre/arena-ia
+- Etapa 4 (desenvolvimento): o papel do agente do Antigravity foi feito por um agente de IA (Claude Code), que recebeu o mapa do Miro, o protótipo do Stitch e o banco do Supabase e escreveu o código em `site/`
 - Miro: https://miro.com/app/board/uXjVEJ0ujVY=/
 - Stitch: export do projeto em `stitch/stitch_arena_ia_hackathon_platform/` (design system + 3 telas); projeto no Stitch: https://stitch.google.com/projects/14465969083972010943
 - Slides da apresentação: https://claude.ai/artifact/U3E3bgxZJ9uGweRVCukLSH (privado até compartilhar)
