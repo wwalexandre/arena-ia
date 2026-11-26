@@ -66,12 +66,105 @@ function nav(h) {
     bottom.hidden = true; return;
   }
   top.innerHTML = `<a class="link-nav hide-sm" href="#/desafios" ${h === '/desafios' ? 'aria-current="page"' : ''}>${ic('flag')}Desafios</a>
+    <a class="link-nav hide-sm" href="#/como-funciona" ${h === '/como-funciona' ? 'aria-current="page"' : ''}>${ic('menu_book')}Como funciona</a>
     <span class="user-chip">${ic(ehProf() ? 'school' : 'person', true)}${esc(me.nome)}</span>
     <a class="link-nav hide-sm" href="#/sair">${ic('logout')}Sair</a>`;
   bottom.hidden = false;
   bottom.innerHTML = `<a href="#/desafios" ${h === '/desafios' ? 'aria-current="page"' : ''}>${ic('flag')}Desafios</a>
     <a href="${ultimoDesafio ? '#/desafio/' + ultimoDesafio : '#/desafios'}" ${h.startsWith('/desafio/') ? 'aria-current="page"' : ''}>${ic('emoji_events')}Desafio atual</a>
+    <a href="#/como-funciona" ${h === '/como-funciona' ? 'aria-current="page"' : ''}>${ic('menu_book')}Guia</a>
     <a href="#/sair">${ic('logout')}Sair</a>`;
+}
+
+// ---------- Guia: o que é um hackathon e como a Arena funciona ----------
+function guiaHTML() {
+  const sec = (id, eyebrow, titulo, sub, corpo) => `<section ${id ? `id="${id}"` : ''} class="stack guia-sec" style="gap:24px">
+    <div class="stack" style="gap:6px;max-width:72ch"><span class="eyebrow">${eyebrow}</span><h2 class="h2-lg">${titulo}</h2>${sub ? `<p class="muted">${sub}</p>` : ''}</div>${corpo}</section>`;
+  const etapas = [
+    ['campaign', 'Lançamento', 'Dia 1', 'O professor publica o desafio na Arena: qual problema resolver, as regras de uso de IA, o prazo, o tamanho máximo das equipes e o prêmio. O desafio aparece para todas as turmas com o selo "Inscrições abertas".'],
+    ['groups', 'Formação das equipes', 'Dias 1 a 3', 'Cada aluno cria uma equipe (e vira líder) ou entra em uma que ainda tem vaga. Cada aluno participa de uma equipe por desafio. Dá para participar sozinho, mas em equipe as ideias se completam.'],
+    ['lightbulb', 'Mão na massa', 'Dias 3 a 10', 'A equipe entende o problema, conversa com quem sofre com ele, pensa na solução e monta um protótipo: pode ser um app, um site, um chatbot, uma planilha inteligente, um vídeo ou até um cartaz com um fluxo. A IA pode ajudar a pesquisar, gerar ideias, escrever código ou testar, desde que a equipe confira tudo.'],
+    ['upload', 'Entrega', 'Até o prazo', 'A equipe preenche na Arena o problema, a solução, o link do protótipo e a declaração "Como vocês usaram a IA". Dá para salvar rascunho e enviar depois. Depois do prazo, o professor muda a fase para "Em avaliação" e as entregas travam.'],
+    ['fact_check', 'Avaliação da banca', '1 a 2 semanas', 'Professores e jurados leem cada projeto e dão notas de 1 a 5 em quatro critérios, com um comentário para a equipe. Ninguém vê as notas antes do fim, nem os alunos nem as outras equipes.'],
+    ['emoji_events', 'Pódio e premiação', 'Encerramento', 'O professor encerra o desafio e a Arena calcula o ranking sozinha, pela média das notas. O pódio aparece para todos, cada equipe vê os comentários que recebeu e os vencedores levam o prêmio.']
+  ];
+  const papeis = [
+    ['person', 'Aluno', ['Cria a conta com nome, turma e e-mail', 'Cria uma equipe ou entra em uma com vaga', 'Escreve e envia o projeto até o prazo', 'Declara como usou a IA e o que conferiu', 'Vê o pódio e os comentários da banca no final']],
+    ['school', 'Professor organizador', ['Lança o desafio com tema, regras de IA e prêmio', 'Define o prazo e o tamanho das equipes', 'Acompanha as equipes e os rascunhos', 'Muda a fase: aberto, em avaliação, encerrado', 'Edita ou exclui o desafio se precisar']],
+    ['gavel', 'Jurado', ['Lê o problema, a solução e a declaração de IA', 'Dá nota de 1 a 5 nos quatro critérios', 'Escreve um comentário que ajude a equipe', 'Acompanha o ranking parcial durante a avaliação', 'Só avalia na fase "Em avaliação"']]
+  ];
+  const rubrica = [
+    ['Criatividade', 'A ideia é original? Resolve o problema de um jeito novo?', 'Cópia de algo que já existe, sem adaptação.', 'Ideia surpreendente, que ninguém na escola tinha pensado.'],
+    ['Impacto', 'O projeto ajuda de verdade quem tem o problema?', 'Resolve um problema que quase ninguém tem.', 'Pode mudar a rotina de muita gente na escola ou no bairro.'],
+    ['Uso crítico da IA', 'A equipe explicou como usou a IA e conferiu o resultado?', 'Copiou a resposta da IA sem revisar nem contar.', 'Mostra o que a IA fez, o que estava errado e como corrigiu.'],
+    ['Execução', 'O protótipo funciona e a apresentação é clara?', 'Só a ideia no papel, difícil de entender.', 'Protótipo testado com pessoas reais e bem explicado.']
+  ];
+  const faq = [
+    ['Preciso saber programar?', 'Não. O protótipo pode ser um site feito em ferramenta sem código, uma planilha, um chatbot montado com IA, um vídeo explicando o fluxo ou um cartaz. O que conta é resolver o problema e explicar bem.'],
+    ['Posso usar ChatGPT, Gemini ou outra IA?', 'Pode, dentro das regras de cada desafio, que aparecem no topo da página dele. A regra que vale em todos: contar o que a IA fez e o que a equipe conferiu. Usar IA e esconder é o que tira ponto.'],
+    ['Quantas pessoas tem uma equipe?', 'Cada desafio define o máximo (normalmente de 3 a 4). Dá para participar sozinho. Um aluno só pode estar em uma equipe por desafio.'],
+    ['Outras equipes veem o nosso projeto?', 'Não enquanto as inscrições estão abertas. Só a sua equipe e os professores veem. Depois que o desafio fecha, os projetos ficam visíveis para todos aprenderem uns com os outros.'],
+    ['E se a gente perder o prazo?', 'Quando o professor muda a fase para "Em avaliação", a Arena trava as entregas. Projeto só em rascunho não entra no ranking. Por isso, enviem antes e usem o rascunho para ir salvando.'],
+    ['Como a nota é calculada?', 'Cada jurado dá de 1 a 5 em cada um dos quatro critérios. A Arena soma os critérios (máximo de 20 pontos) e tira a média entre os jurados. Empates dividem a mesma posição.'],
+    ['Posso mudar o projeto depois de enviar?', 'Sim, enquanto as inscrições estiverem abertas. Basta editar e clicar em "Atualizar envio".'],
+    ['Como vira professor ou jurado na plataforma?', 'O cadastro pelo site é sempre de aluno. A escola libera as contas de professor e jurado, para ninguém se dar nota sozinho.']
+  ];
+  return `<div id="como-funciona" class="stack" style="gap:64px">
+  ${sec('', 'PRIMEIRO, O BÁSICO', 'O que é um hackathon?', '',
+    `<div class="grid g2" style="align-items:start">
+      <div class="card"><p>A palavra junta <strong>hack</strong> (dar um jeito criativo em algo) e <strong>marathon</strong> (maratona). É um evento em que equipes têm um tempo curto, de algumas horas a algumas semanas, para criar uma solução para um problema real e apresentar o resultado para uma banca.</p>
+        <p>Empresas e universidades usam hackathons para descobrir ideias novas. Na escola, ele vira uma aula diferente: em vez de responder uma prova, o aluno <strong>investiga um problema, cria algo e defende a sua ideia</strong>.</p></div>
+      <div class="card"><h3>O que não é</h3><ul class="lista">
+        <li>${ic('close')}Não é só para quem programa: tem espaço para quem desenha, pesquisa, escreve e apresenta.</li>
+        <li>${ic('close')}Não é uma prova: não existe uma resposta certa, existem boas soluções.</li>
+        <li>${ic('close')}Não é deixar a IA fazer tudo: a banca avalia o que a equipe pensou e conferiu.</li></ul></div>
+    </div>`)}
+  ${sec('', 'POR QUE NA ESCOLA', 'O que o aluno aprende participando', 'Hoje a maioria das escolas usa IA para o professor corrigir e planejar. Na Arena, quem cria com a IA é o aluno.',
+    `<div class="grid g4">${[['psychology','Pensar com a IA','Usar a IA como ferramenta, conferir o que ela diz e saber quando ela erra.'],['handshake','Trabalhar em equipe','Dividir tarefas, ouvir ideias diferentes e entregar juntos no prazo.'],['travel_explore','Resolver problema real','Partir de algo que incomoda a escola ou o bairro, não de um exercício pronto.'],['record_voice_over','Apresentar e defender','Explicar a solução de forma clara para quem vai avaliar.']]
+      .map(([i, t, d]) => `<div class="card" style="gap:8px"><span class="ib-sm">${ic(i)}</span><h3>${t}</h3><p class="small muted">${d}</p></div>`).join('')}</div>`)}
+  ${sec('', 'PASSO A PASSO', 'Como um desafio acontece, do lançamento ao pódio', 'Um desafio típico dura de duas a quatro semanas. As datas abaixo são um exemplo; cada professor define as suas.',
+    `<ol class="timeline">${etapas.map(([i, t, quando, d], n) => `<li><span class="tl-ico">${ic(i, n === 5)}</span><div class="card" style="gap:6px">
+      <div class="row between"><h3>${n + 1}. ${t}</h3><span class="pill neutro">${quando}</span></div><p class="small muted">${d}</p></div></li>`).join('')}</ol>`)}
+  ${sec('', 'QUEM FAZ O QUÊ', 'Três papéis na Arena', '',
+    `<div class="grid g3">${papeis.map(([i, t, itens]) => `<div class="card"><div class="row" style="gap:10px"><span class="ib-sm">${ic(i, true)}</span><h3>${t}</h3></div>
+      <ul class="lista">${itens.map(x => `<li>${ic('check')}${x}</li>`).join('')}</ul></div>`).join('')}</div>`)}
+  ${sec('', 'A ENTREGA', 'O que a equipe precisa enviar', 'Tudo é preenchido na própria página do desafio. Os campos com * são obrigatórios para enviar.',
+    `<div class="grid g4">${[['report','Problema *','Qual dificuldade vocês querem resolver e quem sofre com ela. Ex.: "a cantina joga fora um terço da comida às sextas".'],['build','Solução *','O que vocês criaram e como funciona. Ex.: "um painel que estima quantas refeições preparar".'],['link','Link do protótipo','Site, vídeo, planilha, repositório ou apresentação que mostre a solução funcionando.'],['psychology','Como usaram a IA *','O que a IA fez no projeto e o que a equipe conferiu ou corrigiu.']]
+      .map(([i, t, d]) => `<div class="card" style="gap:8px"><span class="ib-sm">${ic(i)}</span><h3>${t}</h3><p class="small muted">${d}</p></div>`).join('')}</div>`)}
+  ${sec('', 'A NOTA', 'Os quatro critérios da banca', 'Cada critério vale de 1 a 5. Somados, dão até 20 pontos por jurado. A tabela mostra o que separa uma nota baixa de uma nota alta.',
+    `<div class="tabela"><table class="rubrica"><thead><tr><th>Critério</th><th>A pergunta do jurado</th><th>Nota 1</th><th>Nota 5</th></tr></thead>
+      <tbody>${rubrica.map(([c, p, n1, n5]) => `<tr><td><strong>${c}</strong></td><td>${p}</td><td class="muted">${n1}</td><td>${n5}</td></tr>`).join('')}</tbody></table></div>`)}
+  ${sec('', 'O DIFERENCIAL', 'Uso crítico da IA: o que vale e o que tira ponto', 'Usar IA não é proibido nem obrigatório. O que a banca quer ver é se a equipe sabe usar com responsabilidade.',
+    `<div class="grid g2"><div class="card bom"><h3>${ic('thumb_up', true)} Vale ponto</h3><ul class="lista">
+        <li>${ic('check')}Pedir para a IA explicar um conceito e depois testar sozinho</li>
+        <li>${ic('check')}Gerar ideias com a IA e escolher a melhor com o grupo</li>
+        <li>${ic('check')}Usar a IA para escrever código e testar se funciona de verdade</li>
+        <li>${ic('check')}Conferir números e fatos em fontes confiáveis</li>
+        <li>${ic('check')}Contar na entrega o que a IA errou e como vocês corrigiram</li></ul></div>
+      <div class="card ruim"><h3>${ic('thumb_down', true)} Tira ponto</h3><ul class="lista">
+        <li>${ic('close')}Copiar a resposta da IA sem ler nem revisar</li>
+        <li>${ic('close')}Usar IA e não declarar na entrega</li>
+        <li>${ic('close')}Colocar dados pessoais de colegas em ferramentas de IA</li>
+        <li>${ic('close')}Apresentar uma ideia que a equipe não sabe explicar</li>
+        <li>${ic('close')}Desrespeitar as regras de IA escritas no desafio</li></ul></div></div>`)}
+  ${sec('', 'EXEMPLO', 'Como fica uma entrega completa', 'Projeto fictício da equipe Água Viva, no Desafio Escola Sustentável.',
+    `<div class="card exemplo"><div class="row between"><h3>Equipe Água Viva</h3><span class="pill aberto">Projeto enviado</span></div>
+      <p><strong>Problema:</strong> as torneiras do pátio ficam abertas e ninguém percebe o desperdício.</p>
+      <p><strong>Solução:</strong> um sensor barato no registro e um painel que avisa a zeladoria quando o consumo foge do normal.</p>
+      <div class="ia-box"><h3>${ic('psychology')}Como usaram a IA</h3><p class="small">A IA ajudou a escrever o código do sensor e a definir o que é consumo anormal. Medimos o consumo real por uma semana para conferir se o limite fazia sentido.</p></div>
+      <p class="small muted">Por que é uma boa entrega: o problema é concreto, a solução é simples de entender e a equipe mostra que conferiu o que a IA sugeriu.</p></div>`)}
+  ${sec('', 'DÚVIDAS', 'Perguntas frequentes', '',
+    `<div class="stack" style="gap:8px">${faq.map(([q, a]) => `<details class="faq"><summary>${q}${ic('expand_more')}</summary><p class="small muted">${a}</p></details>`).join('')}</div>`)}
+  <section class="card cta"><div class="stack" style="gap:6px"><h2 class="h2-lg">Pronto para participar?</h2><p>Crie a sua conta, escolha um desafio aberto e chame a sua equipe.</p></div>
+    <a class="btn acc" href="${me ? '#/desafios' : '#entrar'}">${me ? 'Ver desafios' : 'Entrar na Arena'} ${ic('arrow_forward')}</a></section>
+  </div>`;
+}
+
+function telaGuia() {
+  app.innerHTML = `<section class="stack" style="gap:8px"><span class="pill ouro" style="align-self:flex-start">${ic('menu_book', true)}Guia da Arena</span>
+    <h1 style="font-size:30px;line-height:36px">Como funciona a Arena IA</h1>
+    <p class="muted" style="max-width:72ch">Tudo o que você precisa saber para participar de um hackathon da escola: o que é, as etapas, o que entregar e como a banca dá a nota.</p></section>
+    ${guiaHTML()}`;
 }
 
 // ---------- Tela 1: início e login ----------
@@ -81,8 +174,9 @@ function telaEntrar() {
     <div class="stack" style="gap:24px">
       <span class="pill ouro">${ic('school', true)}Colégio Horizonte · Edição 2026</span>
       <h1>Desafios e hackathons de IA para transformar a escola</h1>
-      <p class="muted" style="max-width:60ch">Forme sua equipe, crie projetos com inteligência artificial de forma crítica e apresente sua solução para a banca de professores e jurados.</p>
-      <div class="row" style="gap:16px"><a class="btn" href="#entrar">Entrar na Arena</a><a class="btn sec" href="#como-funciona">Ver etapas</a></div>
+      <p class="muted" style="max-width:60ch">Um <strong>hackathon</strong> é uma maratona de criação: equipes têm alguns dias para inventar uma solução para um problema real e apresentar o resultado. Na Arena, os problemas são da escola e da comunidade, e a inteligência artificial é ferramenta, não atalho.</p>
+      <p class="muted" style="max-width:60ch">Forme sua equipe, crie o projeto, conte como a IA ajudou e apresente para a banca de professores. Não precisa saber programar.</p>
+      <div class="row" style="gap:16px"><a class="btn" href="#entrar">Entrar na Arena</a><a class="btn sec" href="#como-funciona">Entender como funciona</a></div>
       <div class="stats">
         <div class="stat"><b>3</b><span class="xs muted">Fases por desafio</span></div>
         <div class="stat"><b style="color:var(--on-surface)">1 a 5</b><span class="xs muted">Nota por critério</span></div>
@@ -107,15 +201,7 @@ function telaEntrar() {
       </form>
     </div>
   </section>
-  <section id="como-funciona" class="stack" style="gap:24px">
-    <div class="stack" style="gap:4px"><h2 style="font-size:28px;line-height:34px;font-weight:700">Como funciona a jornada</h2>
-    <p class="small muted">Cada hackathon na escola segue três momentos claros, do anúncio do tema até a entrega dos troféus.</p></div>
-    ${[['flag','Desafio','aberto','Inscrições abertas','Professores publicam desafios ligados ao cotidiano escolar, com regras de IA, prazo e premiação visíveis para todas as turmas.'],
-       ['groups','Equipe e projeto','neutro','Como vocês usaram a IA','Estudantes criam ou entram em uma equipe, constroem o protótipo e explicam com transparência onde a IA ajudou e o que o grupo revisou.'],
-       ['emoji_events','Avaliação e pódio','avaliacao','Notas de 1 a 5','Jurados avaliam Criatividade, Impacto, Uso crítico da IA e Execução. Ao encerrar, o pódio destaca as equipes vencedoras.']]
-      .map(([i, t, cls, tag, txt], n) => `<article class="card step"><span class="ib ${n === 2 ? 'ouro' : ''}">${ic(i, n === 2)}</span>
-        <div class="stack" style="gap:4px;flex:1"><div class="row between"><h3>${t}</h3><span class="pill ${cls}">${tag}</span></div><p class="small muted">${txt}</p></div></article>`).join('')}
-  </section>`;
+  ${guiaHTML()}`;
   const fin = document.getElementById('f-in'), fup = document.getElementById('f-up');
   app.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
     const up = b.dataset.aba === 'up';
@@ -455,6 +541,7 @@ async function rota() {
   if (me === null) await carregarMe();
   document.getElementById('modal-root').innerHTML = '';
   nav(h);
+  if (h === '/como-funciona') { window.scrollTo(0, 0); return telaGuia(); }
   if (!me) return telaEntrar();
   const m = h.match(/^\/desafio\/(\d+)$/);
   if (m) { window.scrollTo(0, 0); return telaDesafio(m[1]); }

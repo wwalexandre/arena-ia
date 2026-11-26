@@ -16,7 +16,7 @@ Plataforma de desafios e hackathons de projetos com IA da escola. O professor la
 - `01-mapa-mental-e-requisitos.md`: etapa 1 (dor, pesquisa, mapa mental, requisitos, MVP)
 - `02-identidade-visual-e-stitch.md`: etapa 2 (nome, logotipo, paleta, tipografia, telas, prompt do Stitch)
 - `supabase/schema.sql` + `supabase/seed-e-acesso-teste.md`: etapa 3 (estrutura, RLS e contas de teste)
-- `site/`: etapa 4 (HTML, CSS e JS puro com supabase-js)
+- `site/`: etapa 4 (HTML, CSS e JS puro com supabase-js). A página inicial e a rota `#/como-funciona` trazem o guia completo: o que é um hackathon, linha do tempo, papéis, entrega, critérios, uso crítico da IA, exemplo e perguntas frequentes
 
 ## Como rodar
 ```powershell
